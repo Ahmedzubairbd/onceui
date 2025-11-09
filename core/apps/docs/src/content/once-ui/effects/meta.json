@@ -1,0 +1,12 @@
+{
+  "title": "Effects",
+  "order": 7,
+  "pages": {
+    "matrixFx": 1,
+    "weatherFx": 2,
+    "countdownFx": 3,
+    "shineFx": 4,
+    "typeFx": 5,
+    "tiltFx": 6
+  }
+}

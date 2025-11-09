@@ -1,0 +1,13 @@
+{
+  "slug": "nextjs-starter",
+  "files": [
+    {
+      "id": "starter-config",
+      "path": "src/resources/once-ui.config.js"
+    },
+    {
+      "id": "starter-custom-css",
+      "path": "src/resources/custom.css"
+    }
+  ]
+}

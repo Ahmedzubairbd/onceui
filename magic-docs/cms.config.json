@@ -1,0 +1,13 @@
+{
+  "slug": "magic-docs",
+  "files": [
+    {
+      "id": "docs-config",
+      "path": "src/resources/once-ui.config.js"
+    },
+    {
+      "id": "docs-sidebar",
+      "path": "src/resources/meta.json"
+    }
+  ]
+}

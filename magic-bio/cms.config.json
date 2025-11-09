@@ -1,0 +1,9 @@
+{
+  "slug": "magic-bio",
+  "files": [
+    {
+      "id": "bio-content",
+      "path": "src/resources/content.js"
+    }
+  ]
+}
