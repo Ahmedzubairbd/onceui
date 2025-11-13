@@ -1,4 +1,9 @@
-const baseURL = "http://localhost:3333";
+// Canonical base URL for metadata + sitemap. Pulled from env for each deployment.
+const baseURL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.SITE_URL ||
+  "http://localhost:3333"
+).replace(/\/$/, "");
 // s://docs.once-ui.com
 const routes = {
   "/changelog": true,

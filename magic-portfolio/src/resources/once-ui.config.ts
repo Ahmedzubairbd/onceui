@@ -13,8 +13,12 @@ import {
 } from "@/types";
 import { home } from "./index";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "http://localhost:3333/";
+// Resolve the site URL from env so every deployment can inject its own domain.
+const baseURL: string = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.SITE_URL ??
+  "http://localhost:3333"
+).replace(/\/$/, "");
 
 const routes: RoutesConfig = {
   "/": true,

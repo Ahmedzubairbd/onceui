@@ -27,19 +27,19 @@ Every Once UI project now shares the same workflow:
 | --------------- | ----------------- | -------------------------------------------------------------- | --------------------------------- |
 | Magic Portfolio | `magic-portfolio` | `src/resources/content.tsx`, `src/resources/once-ui.config.ts` | `npm run cms:pull`, `npm run dev` |
 | Magic Bio       | `magic-bio`       | `src/resources/content.js`                                     | `npm run cms:pull`, `npm run dev` |
-| Magic Docs      | `magic-docs`      | `src/resources/once-ui.config.js`, `src/resources/meta.json`   | `npm run cms:pull`, `npm run dev` |
+| Magic Docs      | `magic-docs`      | `src/resources/once-ui.config.js`, `src/content/meta.json`     | `npm run cms:pull`, `npm run dev` |
 | Once UI Starter | `nextjs-starter`  | `src/resources/once-ui.config.js`, `src/resources/custom.css`  | `npm run cms:pull`, `npm run dev` |
 
 Each project includes:
 
-- `.env.example` – add `ONCE_ADMIN_API_URL` (e.g., `https://panel.nextlab.info/api`) + `ONCE_ADMIN_TOKEN` (matches the Admin session token).
+- `.env.example` – add `NEXT_PUBLIC_SITE_URL` (canonical domain for the site), `ONCE_ADMIN_API_URL` (e.g., `https://panel.nextlab.info/api`) and `ONCE_ADMIN_TOKEN` (matches the Admin session token).
 - `cms.config.json` – declares the project slug and the files managed via CMS.
 - `scripts/pull-cms.mjs` – fetches the latest file contents from the dashboard.
 - `package.json` scripts – `cms:pull` plus `predev` / `prebuild` hooks to sync automatically before local dev or builds.
 
 ### Setup per project
 
-1. `cp .env.example .env.local` and fill the two variables mentioned above (default local setup points to `https://panel.nextlab.info/api`).
+1. `cp .env.example .env.local` and fill the three variables mentioned above (defaults point to `http://localhost` and `https://panel.nextlab.info/api` for local dev).
 2. Run `npm install` if not already done.
 3. Fetch the latest content:
    ```bash

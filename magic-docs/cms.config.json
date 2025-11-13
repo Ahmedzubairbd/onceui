@@ -7,7 +7,7 @@
     },
     {
       "id": "docs-sidebar",
-      "path": "src/resources/meta.json"
+      "path": "src/content/meta.json"
     }
   ]
 }

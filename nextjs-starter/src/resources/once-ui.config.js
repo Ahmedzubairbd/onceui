@@ -1,5 +1,9 @@
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL = "http://localhost:3333";
+const baseURL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.SITE_URL ||
+  "http://localhost:3333"
+).replace(/\/$/, "");
 
 //demo.once-ui.com
 // Import and set font for each variant

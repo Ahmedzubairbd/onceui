@@ -46,7 +46,12 @@
         "language": "js"
       }
     ],
-    "env": [],
+    "env": [
+      {
+        "key": "NEXT_PUBLIC_SITE_URL",
+        "description": "Canonical domain used in SEO metadata."
+      }
+    ],
     "scripts": [
       { "label": "Dev server", "command": "npm run dev", "cwd": "magic-bio" }
     ]
@@ -68,13 +73,13 @@
       {
         "id": "docs-sidebar",
         "label": "Routes Config",
-        "path": "magic-docs/src/resources/meta.json",
+        "path": "magic-docs/src/content/meta.json",
         "language": "json"
       }
     ],
     "env": [
       {
-        "key": "NEXT_PUBLIC_BASE_URL",
+        "key": "NEXT_PUBLIC_SITE_URL",
         "description": "Used for sitemap + SEO schema."
       }
     ],
@@ -104,7 +109,12 @@
         "language": "css"
       }
     ],
-    "env": [],
+    "env": [
+      {
+        "key": "NEXT_PUBLIC_SITE_URL",
+        "description": "Used by SEO helpers for canonical and og:image URLs."
+      }
+    ],
     "scripts": [
       { "label": "Dev server", "command": "npm run dev", "cwd": "nextjs-starter" }
     ]

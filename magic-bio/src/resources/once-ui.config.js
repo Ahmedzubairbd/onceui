@@ -1,4 +1,9 @@
-const baseURL = "http://localhost:3000";
+// Base URL powers canonical/meta tags; read from env to align with each Vercel domain.
+const baseURL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.SITE_URL ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 // https://yourlink.bio
 // Import and set font for each variant
