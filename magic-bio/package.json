@@ -1,36 +1,95 @@
 {
-  "name": "@once-ui-system/bio",
-  "version": "2.0.0",
-  "scripts": {
-    "cms:pull": "node ./scripts/pull-cms.mjs",
-    "predev": "npm run cms:pull",
-    "prebuild": "npm run cms:pull",
-    "dev": "next dev --turbopack",
-    "export": "next export",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "biome-write": "npx @biomejs/biome format --write ."
-  },
-  "dependencies": {
-    "@once-ui-system/core": "^1.4.12",
-    "classnames": "^2.5.1",
-    "next": "15.3.2",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "react-icons": "^5.2.1",
-    "sharp": "^0.33.4"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "1.9.4",
-    "@types/node": "^20",
-    "@types/react": "19.0.1",
-    "@types/react-dom": "19.0.2",
-    "dotenv": "^16.4.7",
-    "typescript": "^5"
-  },
-  "overrides": {
-    "@types/react": "19.0.1",
-    "@types/react-dom": "19.0.2"
-  }
+	"name": "@once-ui-system/bio",
+	"version": "2.0.0",
+	"scripts": {
+		"cms:pull": "node ./scripts/pull-cms.mjs",
+		"predev": "npm run cms:pull",
+		"prebuild": "npm run cms:pull",
+		"dev": "next dev --turbopack",
+		"export": "next export",
+		"build": "next build",
+		"start": "next start",
+		"lint": "next lint",
+		"biome-write": "npx @biomejs/biome format --write ."
+	},
+	"dependencies": {
+		"@once-ui-system/core": "^1.4.12",
+		"classnames": "^2.5.1",
+		"next": "15.3.2",
+		"react": "19.0.0",
+		"react-dom": "19.0.0",
+		"react-icons": "^5.2.1",
+		"sharp": "^0.33.4"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "1.9.4",
+		"@types/node": "^20",
+		"@types/react": "19.0.1",
+		"@types/react-dom": "19.0.2",
+		"dotenv": "^16.4.7",
+		"typescript": "^5"
+	},
+	"overrides": {
+		"@types/react": "19.0.1",
+		"@types/react-dom": "19.0.2"
+	},
+	"Resources": {
+		"Bucket": {
+			"Type": "AWS::S3::Bucket",
+			"Properties": {
+				"BucketName": {
+					"Fn::Sub": "${AWS::StackName}-bucket-${AWS::AccountId}"
+				},
+				"BucketEncryption": {
+					"ServerSideEncryptionConfiguration": [
+						{
+							"ServerSideEncryptionByDefault": {
+								"SSEAlgorithm": "aws:kms",
+								"KMSMasterKeyID": "alias/aws/s3"
+							}
+						}
+					]
+				},
+				"PublicAccessBlockConfiguration": {
+					"IgnorePublicAcls": true,
+					"RestrictPublicBuckets": true
+				}
+			}
+		},
+		"BucketBucketPolicy": {
+			"Type": "AWS::S3::BucketPolicy",
+			"Properties": {
+				"Bucket": {
+					"Ref": "Bucket"
+				},
+				"PolicyDocument": {
+					"Id": "RequireEncryptionInTransit",
+					"Version": "2012-10-17",
+					"Statement": [
+						{
+							"Principal": "*",
+							"Action": "*",
+							"Effect": "Deny",
+							"Resource": [
+								{
+									"Fn::GetAtt": [
+										"Bucket",
+										"Arn"
+									]
+								},
+								{
+									"Fn::Sub": "${Bucket.Arn}/*"
+								}
+							],
+							"Condition": {
+								"Bool": {
+									"aws:SecureTransport": "false"
+								}
+							}
+						}
+					]
+				}
+			}
+		}
+	}
 }

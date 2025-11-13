@@ -1,5 +1,5 @@
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL = "http://localhost:3333";
+const baseURL = "https://doc.nextlab.info/api";
 
 // https://dev.once-ui.com
 // default customization applied to the HTML in the main layout.tsx
